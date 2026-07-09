@@ -10,13 +10,27 @@ import { AlertController } from '@ionic/angular';
 export class HomePage {
 
 
-  registrar : boolean = true;
+  registrar : boolean = false;
+  isAnimated: boolean = false;
 
   correoFocus: boolean = false;
   passFocus: boolean = false;
   nombreFocus: boolean = false;
   constructor(private alertController: AlertController) {}
 
+
+
+  cambiarPantalla() {
+    this.isAnimated = true;
+
+    setTimeout(() => {
+      this.registrar = !this.registrar;
+    },300);
+
+    setTimeout(() => {
+      this.isAnimated = false;
+    },600)
+  }
 
   onLogin() {
   this.registrar = false;

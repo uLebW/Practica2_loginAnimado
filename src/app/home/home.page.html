@@ -1,85 +1,111 @@
 <ion-content [fullscreen]="true">
   <div class="contenedor-centrado">
     <main class="login-container">
+      
       @if (registrar) {
-      <ion-card class="ion-text-center card-autenticacion">
-        <ion-card-header class="H-registro">
-          <ion-card-title class="titulo-bienvenida">Un gusto que nos elijas</ion-card-title>
-        </ion-card-header>
+      <ion-card class="ion-text-center card-autenticacion" 
+      [class.animando-salida]="isAnimated"
+      [class.modo-registro]="registrar">
+        
+        <div class="esquina-toggle" (click)="cambiarPantalla()">
+          <ion-icon name="log-in-outline"></ion-icon>
+          <span class="tooltip-esquina">Login</span>
+        </div>
 
-        <ion-card-content>
-          <ion-item lines="none" class="I-registro">
-            <ion-input label="Nombre de usuario" labelPlacement="floating" fill="underlined" class="Campo">
-              <ion-icon name="person-outline" slot="end"></ion-icon>
-            </ion-input>
-          </ion-item>
+        <div class="contenido-compactable">
+          <ion-card-header class="H-registro">
+            <ion-card-title class="titulo-bienvenida">Un gusto que nos elijas</ion-card-title>
+          </ion-card-header>
 
-          <ion-item class="I-registro">
-            <ion-input label="Correo" labelPlacement="floating" fill="underlined" class="Campo">
-              <ion-icon name="mail-outline" slot="end"></ion-icon>
-            </ion-input>
-          </ion-item>
+          <ion-card-content>
+            <ion-item lines="none" class="I-registro">
+              <ion-input label="Nombre de usuario" labelPlacement="floating" class="Campo"
+                (ionFocus)="nombreFocus = true" (ionBlur)="nombreFocus = false">
+                <ion-icon name="person-outline" slot="end"></ion-icon>
+              </ion-input>
+              <div class="linea-animada" [class.activa]="nombreFocus"></div>
+            </ion-item>
 
-          <ion-item lines="none" class="I-registro">
-            <ion-input type="password" label="Contraseña" labelPlacement="floating" fill="underlined" class="Campo">
-              <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
-            </ion-input>
-          </ion-item>
+            <ion-item lines="none" class="I-registro">
+              <ion-input label="Correo" labelPlacement="floating" class="Campo"
+                (ionFocus)="correoFocus = true" (ionBlur)="correoFocus = false">
+                <ion-icon name="mail-outline" slot="end"></ion-icon>
+              </ion-input>
+              <div class="linea-animada" [class.activa]="correoFocus"></div>
+            </ion-item>
 
-          <ion-grid class="ion-no-padding grid-botones">
-            <ion-row>
-              <ion-col size="12">
-                <ion-button color="primary" expand="block" class="btn-principal"
-                  (click)="onRegister()">Registrarme</ion-button>
-              </ion-col>
-              <ion-col size="12" class="ion-margin-top">
-                <p class="texto-cambio">¿Ya tienes cuenta?</p>
-                <ion-button fill="clear" color="secondary" (click)="onLogin()">Iniciar Sesión</ion-button>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </ion-card-content>
+            <ion-item lines="none" class="I-registro">
+              <ion-input type="password" label="Contraseña" labelPlacement="floating" class="Campo"
+                (ionFocus)="passFocus = true" (ionBlur)="passFocus = false">
+                <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
+              </ion-input>
+              <div class="linea-animada" [class.activa]="passFocus"></div>
+            </ion-item>
+
+            <ion-grid class="ion-no-padding grid-botones">
+              <ion-row>
+                <ion-col size="12">
+                  <ion-button color="primary" expand="block" class="btn-principal"
+                    (click)="onRegister()">Registrarme</ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </div>
+
       </ion-card>
       }
+      
       @else {
-      <ion-card class="ion-text-center card-autenticacion">
-        <ion-card-header class="H-inicio">
-          <ion-card-title class="titulo-bienvenida">Bienvenido</ion-card-title>
-        </ion-card-header>
+      <ion-card class="ion-text-center card-autenticacion" 
+      [class.animando-salida]="isAnimated"
+      [class.modo-registro]="registrar">
+        
+        <div class="esquina-toggle" (click)="cambiarPantalla()">
+          <ion-icon name="person-add-outline"></ion-icon>
+          <span class="tooltip-esquina">Registro</span>
+        </div>
 
-        <ion-card-content>
-          <ion-item lines="none" class="I-inicio">
-            <ion-input label="Correo" labelPlacement="floating" class="Campo" (ionFocus)="correoFocus = true"
-              (ionBlur)="correoFocus = false">
-              <ion-icon name="mail-outline" slot="end"></ion-icon>
-            </ion-input>
-            <div class="linea-animada" [class.activa]="correoFocus"></div>
-          </ion-item>
+        <div class="contenido-compactable">
+          <ion-card-header class="H-inicio">
+            <ion-card-title class="titulo-bienvenida">Bienvenido</ion-card-title>
+          </ion-card-header>
 
-          <ion-item lines="none" class="I-inicio">
-            <ion-input type="password" label="Contraseña" labelPlacement="floating" class="Campo"
-              (ionFocus)="passFocus = true" (ionBlur)="passFocus = false">
-              <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
-            </ion-input>
-            <div class="linea-animada" [class.activa]="passFocus"></div>
-          </ion-item>
+          <ion-card-content>
+            <ion-item lines="none" class="I-inicio">
+              <ion-input label="Correo" labelPlacement="floating" class="Campo" 
+                (ionFocus)="correoFocus = true" (ionBlur)="correoFocus = false">
+                <ion-icon name="mail-outline" slot="end"></ion-icon>
+              </ion-input>
+              <div class="linea-animada" [class.activa]="correoFocus"></div>
+            </ion-item>
 
-          <ion-grid class="ion-no-padding grid-botones">
-            <ion-row class="ion-align-items-center">
-              <ion-col size="6">
-                <ion-button color="primary" expand="block" class="btn-principal" (click)="onLogin()">Iniciar
-                  Sesión</ion-button>
-                <ion-button fill="clear" size="small" color="secondary" class="btn-secundario ion-margin-top"
-                  (click)="onRegister()">Registrarme</ion-button>
-              </ion-col>
-              <ion-col size="6">
-                <a class="olvido-contrasena">¿Haz olvidado tu contraseña?</a>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </ion-card-content>
+            <ion-item lines="none" class="I-inicio">
+              <ion-input type="password" label="Contraseña" labelPlacement="floating" class="Campo"
+                (ionFocus)="passFocus = true" (ionBlur)="passFocus = false">
+                <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
+              </ion-input>
+              <div class="linea-animada" [class.activa]="passFocus"></div>
+            </ion-item>
+
+            <ion-grid class="ion-no-padding grid-botones">
+              <ion-row class="ion-align-items-center">
+                <ion-col size="6">
+                  <ion-button color="primary" expand="block" class="btn-principal" (click)="onLogin()">
+                    Iniciar Sesión
+                  </ion-button>
+                </ion-col>
+                <ion-col size="6">
+                  <a class="olvido-contrasena">¿Haz olvidado tu contraseña?</a>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </div>
+
       </ion-card>
       }
+
     </main>
   </div>
 </ion-content>
