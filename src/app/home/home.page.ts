@@ -11,6 +11,10 @@ export class HomePage {
 
 
   registrar : boolean = true;
+
+  correoFocus: boolean = false;
+  passFocus: boolean = false;
+  nombreFocus: boolean = false;
   constructor(private alertController: AlertController) {}
 
 

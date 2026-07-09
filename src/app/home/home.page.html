@@ -1,96 +1,85 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-
-  <main>
-    @if (registrar) {
-      <ion-card class="ion-text-center">
-        <ion-card-header class ="H-registro">
-          <ion-card-title>Un gusto que nos elijas</ion-card-title> 
-        </ion-card-header>
-
-      <ion-card-content>
-        <ion-item class ="I-registro">
-          <ion-label>Nombre</ion-label>
-          <ion-input class="Campo">
-            <ion-icon name="person-outline" slot="end"></ion-icon>
-          </ion-input>
-        </ion-item>
-
-        <ion-item class ="I-registro">
-          <ion-label>Correo</ion-label>
-          <ion-input class="Campo">
-            <ion-icon name="mail-outline" slot="end"></ion-icon>
-          </ion-input>
-        </ion-item>
-
-        <ion-item class ="I-registro">
-          <ion-label>Contraseña</ion-label>
-          <ion-input type="password" class="Campo">
-            <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
-          </ion-input>
-        </ion-item>
-
-        <ion-grid fixed>
-          <ion-row>
-            <ion-col size="6">
-              <ion-buttons>
-                <ion-button color="primary" expand="block" (click)="onRegister()">Registrarse</ion-button>
-              </ion-buttons>
-            </ion-col>
-            <ion-col size="6">
-              <ion-buttons>
-                <ion-button color="secondary" expand="block" (click)="onLogin()">Iniciar sesión</ion-button>
-              </ion-buttons>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
-      </ion-card-content>
-    </ion-card>
-  }
-  @else {
-    <ion-card class="ion-text-center">
-        <ion-card-header class="H-inicio">
-          <ion-card-title>Inicio de sesión</ion-card-title> 
+  <div class="contenedor-centrado">
+    <main class="login-container">
+      @if (registrar) {
+      <ion-card class="ion-text-center card-autenticacion">
+        <ion-card-header class="H-registro">
+          <ion-card-title class="titulo-bienvenida">Un gusto que nos elijas</ion-card-title>
         </ion-card-header>
 
         <ion-card-content>
-          <ion-item class ="I-inicio">
-            <ion-label>Correo</ion-label>
-            <ion-input class="Campo">
+          <ion-item lines="none" class="I-registro">
+            <ion-input label="Nombre de usuario" labelPlacement="floating" fill="underlined" class="Campo">
+              <ion-icon name="person-outline" slot="end"></ion-icon>
+            </ion-input>
+          </ion-item>
+
+          <ion-item class="I-registro">
+            <ion-input label="Correo" labelPlacement="floating" fill="underlined" class="Campo">
               <ion-icon name="mail-outline" slot="end"></ion-icon>
             </ion-input>
           </ion-item>
 
-          <ion-item class ="I-inicio">
-            <ion-label>Contraseña</ion-label>
-            <ion-input type="password" class="Campo">
+          <ion-item lines="none" class="I-registro">
+            <ion-input type="password" label="Contraseña" labelPlacement="floating" fill="underlined" class="Campo">
               <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
             </ion-input>
           </ion-item>
 
-          <ion-grid fixed>
+          <ion-grid class="ion-no-padding grid-botones">
             <ion-row>
-              <ion-col size="6">
-                <ion-buttons>
-                  <ion-button color="primary" expand="block" (click)="onLogin()">Iniciar sesión</ion-button>
-                </ion-buttons>
+              <ion-col size="12">
+                <ion-button color="primary" expand="block" class="btn-principal"
+                  (click)="onRegister()">Registrarme</ion-button>
               </ion-col>
-              <ion-col size="6">
-                <ion-buttons>
-                  <ion-button color="secondary" expand="block" (click)="onRegister()">Registrarse</ion-button>
-                </ion-buttons>
+              <ion-col size="12" class="ion-margin-top">
+                <p class="texto-cambio">¿Ya tienes cuenta?</p>
+                <ion-button fill="clear" color="secondary" (click)="onLogin()">Iniciar Sesión</ion-button>
               </ion-col>
             </ion-row>
           </ion-grid>
         </ion-card-content>
       </ion-card>
-  }
-  </main>
+      }
+      @else {
+      <ion-card class="ion-text-center card-autenticacion">
+        <ion-card-header class="H-inicio">
+          <ion-card-title class="titulo-bienvenida">Bienvenido</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-item lines="none" class="I-inicio">
+            <ion-input label="Correo" labelPlacement="floating" class="Campo" (ionFocus)="correoFocus = true"
+              (ionBlur)="correoFocus = false">
+              <ion-icon name="mail-outline" slot="end"></ion-icon>
+            </ion-input>
+            <div class="linea-animada" [class.activa]="correoFocus"></div>
+          </ion-item>
+
+          <ion-item lines="none" class="I-inicio">
+            <ion-input type="password" label="Contraseña" labelPlacement="floating" class="Campo"
+              (ionFocus)="passFocus = true" (ionBlur)="passFocus = false">
+              <ion-icon name="lock-closed-outline" slot="end"></ion-icon>
+            </ion-input>
+            <div class="linea-animada" [class.activa]="passFocus"></div>
+          </ion-item>
+
+          <ion-grid class="ion-no-padding grid-botones">
+            <ion-row class="ion-align-items-center">
+              <ion-col size="6">
+                <ion-button color="primary" expand="block" class="btn-principal" (click)="onLogin()">Iniciar
+                  Sesión</ion-button>
+                <ion-button fill="clear" size="small" color="secondary" class="btn-secundario ion-margin-top"
+                  (click)="onRegister()">Registrarme</ion-button>
+              </ion-col>
+              <ion-col size="6">
+                <a class="olvido-contrasena">¿Haz olvidado tu contraseña?</a>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+      }
+    </main>
+  </div>
 </ion-content>

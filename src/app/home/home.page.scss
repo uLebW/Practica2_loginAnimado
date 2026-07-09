@@ -1,27 +1,109 @@
-#container {
-  text-align: center;
+// Contenedor para centrar absolutamente en la pantalla
+.contenedor-centrado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 16px;
+  background-color: #1e222b; // Cambiado a un tono oscuro para que contraste con la tarjeta blanca
+}
 
+.login-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.card-autenticacion {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: #ffffff; // Tu tarjeta se mantiene blanca impecable
+  padding: 16px 8px;
+}
+
+.titulo-bienvenida {
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: left;
+  padding-left: 8px;
+  color: #3b82f6; // Un azul vivo para el título, rompiendo el exceso de blanco
+}
+
+// Estilado de los ítems e inputs estilo boceto
+ion-item {
+  --background: transparent;
+  --inner-padding-end: 0;
+  --padding-start: 8px;
+  margin-bottom: 25px;
+  position: relative;
+  overflow: visible !important; // Permite que se vea la línea perfectamente
+}
+
+.Campo {
+  color: #222222 !important;
+  --color: #222222 !important;
+  --label-color: #555555 !important;
+  --label-color-focused: #3b82f6 !important;
+  
+  // Apagamos por completo los bordes nativos ocultos de Ionic
+  --border-width: 0px !important;
+  --highlight-height: 0px !important;
+
+  ion-icon {
+    color: #3b82f6; 
+    font-size: 20px;
+  }
+}
+
+// NUEVA LÍNEA ANIMADA (Fuera de Ionic)
+.linea-animada {
   position: absolute;
-  left: 0;
+  bottom: 0;
+  left: 8px; // Alineado con el padding de tu input
   right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  height: 2px; // Grosor de la línea
+  background-color: #3b82f6; // Tu color azul base
+  
+  // Efecto de encogido inicial al centro
+  transform: scaleX(0);
+  transform-origin: center; 
+  transition: transform 0.3s ease-in-out, background-color 0.3s;
+  
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+// Cuando la variable del HTML detecta el .focused, se activa esta clase
+.linea-animada.activa {
+  transform: scaleX(1); // Se estira por completo hacia los lados
+  height: 3px; // Se hace un poquito más gruesa al escribir
+  background-color: #1d4ed8; // Azul más intenso
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+// Bloque de botones y enlaces inferiores
+.grid-botones {
+  margin-top: 24px;
 }
 
-#container a {
+.btn-principal {
+  --border-radius: 6px;
+  font-weight: bold;
+  --background: #3b82f6; // Forzamos el botón azul
+}
+
+.texto-cambio {
+  font-size: 0.9rem;
+  color: #555555; // Texto "¿Ya tienes cuenta?" en gris oscuro
+  margin-bottom: 4px;
+}
+
+.olvido-contrasena {
+  font-size: 0.85rem;
+  color: #555555;
   text-decoration: none;
+  cursor: pointer;
+  display: block;
+  line-height: 1.2;
+  
+  &:hover {
+    text-decoration: underline;
+    color: #3b82f6;
+  }
 }
