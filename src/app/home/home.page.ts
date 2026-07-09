@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
@@ -8,6 +9,30 @@ import { Component } from '@angular/core';
 })
 export class HomePage {
 
-  constructor() {}
+
+  registrar : boolean = true;
+  constructor(private alertController: AlertController) {}
+
+
+  onLogin() {
+  this.registrar = false;
+}
+onRegister() {
+
+  if (this.registrar == false) {
+  this.registrar = true;
+  }else{
+    this.Alert();
+  }
+}
+
+  async Alert() {
+    const alert = await this.alertController.create({
+      header: 'Exito',
+      message: 'Te has registrado correctamente',
+      buttons: ['OK']
+    });
+    await alert.present();
+  }
 
 }
